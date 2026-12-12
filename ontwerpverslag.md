@@ -48,7 +48,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 
 ![Ronde 4](docs/verslag/ronde4-JKL.jpg)
 
-**Gekozen: M, een combinatie van J en L.** Het donkere en het oranje accent komen van J. De grote naam als kop en de projecten als grote rijen komen van L.
+**Gekozen: M, een combinatie van J en L.** Het donkere komt van J. De grote naam als kop en de projecten als grote rijen komen van L.
 
 ![Richting M](docs/verslag/gekozen-M.jpg)
 
@@ -56,7 +56,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 
 - **Projecten vallen het meest op.** Op de home zijn het de grootste blokken na mijn naam, en op de projectenpagina staan ze als kaarten met een browserkader.
 - **Het past bij wat ik doe.** Ik werk graag aan de voorkant. Een strakke, donkere site met grote typografie toont dat zonder dat ik het moet zeggen.
-- **Eén accentkleur.** Oranje voor wat klikbaar of belangrijk is, de rest is grijs op zwart. Zo zie je meteen waar je kan klikken.
+- **Eén accentkleur.** Het blauw van mijn vorige portfolio, voor wat klikbaar of belangrijk is, de rest is grijs op zwart. Zo zie je meteen waar je kan klikken.
 - **Drie lettertypes met elk één taak:** Bricolage Grotesque voor koppen, Instrument Serif (cursief) voor één accentwoord, Geist voor lopende tekst.
 
 ---
@@ -79,6 +79,14 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 **Mijn eigen zinnen.** AI schreef een eerste versie van de schrijfstijl in AGENTS.md. De zin over PixelPanzer schreef ik zelf: _"Bij PixelPanzer ging de meeste tijd naar de code zelf, en nog veel tijd naar alles samenvoegen in GitHub."_ Dat is wat er echt gebeurde, en dat staat nu ook op de site.
 
 **3D eruit.** Ik vroeg zelf om 3D en liet AI drie scènes bouwen. Na het bekijken liet ik het weg, omdat 3D een heel specifiek concept vraagt en de site snel minder gebruiksvriendelijk maakt.
+
+**Mijn eigen blauw in plaats van oranje.**
+- Voor: richting M had een oranje accent, voorgesteld door AI.
+- Na: ik koos het blauw (#42bfdd) van mijn vorige portfolio. Zo is het herkenbaar als mijn site, en het contrast op de donkere achtergrond blijft ruim boven 4,5 : 1.
+
+| Voor | Na |
+|---|---|
+| ![Oranje](docs/verslag/voor-kleur.jpg) | ![Blauw](docs/verslag/na-kleur.jpg) |
 
 **Combineren in plaats van kiezen.** AI stelde drie losse richtingen voor (J, K, L). Ik koos twee ervan en liet ze samenvoegen tot M.
 

@@ -18,10 +18,10 @@
   --color-text: #f5f5f4;
   --color-muted: #a8a29e;
 
-  /* Kleur: accent (basketbal-oranje) */
-  --color-accent: #ff7a3d;
+  /* Kleur: accent (blauw uit mijn vorige portfolio) */
+  --color-accent: #42bfdd;
   --color-on-accent: #08090a;
-  --color-spot: rgb(255 122 61 / 0.14);
+  --color-spot: rgb(66 191 221 / 0.14);
 
   /* Kleur: feedback */
   --color-error: #ff8a8a;

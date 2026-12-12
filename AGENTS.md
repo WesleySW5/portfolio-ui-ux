@@ -29,7 +29,7 @@ Structuur, volgorde en inhoud: zie `content.md`. Verzin geen inhoud die daar nie
 - Wat samenhoort, staat dicht bij elkaar; tussen secties meer ruimte dan binnen een sectie.
 - Tekst links uitgelijnd op één rand, nooit gecentreerde lopende tekst.
 - Projecten zijn het belangrijkste inhoudsblok en vallen het meest op.
-- Gekozen richting (M): donker, één oranje accent, grote koppen in Bricolage Grotesque met cursieve Instrument Serif als accentwoord, Geist voor lopende tekst. Home toont projecten als grote rijen, de projectenpagina als kaarten met browserkader.
+- Gekozen richting (M): donker, één blauw accent (#42bfdd, het blauw van mijn vorige portfolio), grote koppen in Bricolage Grotesque met cursieve Instrument Serif als accentwoord, Geist voor lopende tekst. Home toont projecten als grote rijen, de projectenpagina als kaarten met browserkader.
 - Contrast minstens 4,5 : 1 voor tekst, klikzones minstens 44 px, focus altijd zichtbaar.
 - Echte `<button>`, `<a>` en `<label>`, nooit een `div` met een klik.
 - Acties altijd zichtbaar, niet pas bij hover.
@@ -40,7 +40,7 @@ Structuur, volgorde en inhoud: zie `content.md`. Verzin geen inhoud die daar nie
 - Geen paarse of indigo verlopen, ook niet in tekst.
 - Geen rij van drie kaarten met iconen, geen emoji als iconen.
 - Geen verzonnen cijfers, logo's, reviews of projecten.
-- Eén zachte oranje spotlight op de achtergrond die de muis volgt (uit bij reduced motion en touch). Geen glow, glassmorphism of schaduw op kaarten en knoppen.
+- Eén zachte blauwe spotlight op de achtergrond die de muis volgt (uit bij reduced motion en touch). Geen glow, glassmorphism of schaduw op kaarten en knoppen.
 - Geen balk met voortgangsbalken voor vaardigheden ("Python 80 %").
 - Geen typemachine-effect in de intro.
 

@@ -15,7 +15,7 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
     <h1>{p.title[lang]}</h1>
     <p class="intro">{p.summary[lang]}</p>
   </div>
-  <BrowserFrame src={p.image} alt={p.title[lang]} placeholder={t.screenshotSoon} />
+  <BrowserFrame shot={p.images[0]} lang={lang} placeholder={t.screenshotSoon} crop={false} eager />
   <div class="details">
     <section aria-labelledby="h-did">
       <h2 class="label" id="h-did">{t.didLabel}</h2>
@@ -27,6 +27,12 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
       {p.link && <p class="ext"><a class="btn" href={p.link.href}>{p.link.label[lang]} ↗</a></p>}
     </section>
   </div>
+  {p.images.length > 1 && (
+    <section class="gallery" aria-labelledby="h-gallery">
+      <h2 class="label" id="h-gallery">{t.moreImages}</h2>
+      <div class="shots">{p.images.slice(1).map((s) => <BrowserFrame shot={s} lang={lang} placeholder={t.screenshotSoon} crop={false} />)}</div>
+    </section>
+  )}
   <nav class="next" aria-label={t.nextProject}>
     <a href={r.project(next.slug)}><span>{t.nextProject}</span><b>{next.title[lang]}</b></a>
   </nav>
@@ -43,6 +49,9 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
   .did li::before { content: "↳ "; color: var(--color-accent); }
   .chips li { font-size: var(--text-s); padding: var(--space-xs) var(--space-m); }
   .ext { margin-top: var(--space-l); }
+  .gallery { margin-top: var(--space-xl); }
+  .shots { display: grid; gap: var(--space-l); align-items: start; }
+  @media (--wide) { .shots { grid-template-columns: repeat(2, 1fr); } }
   .next { margin-top: var(--space-xl); border-top: var(--border) solid var(--color-border); }
   .next a { display: grid; gap: var(--space-xs); padding: var(--space-l) 0; text-decoration: none; }
   .next span { color: var(--color-muted); font-size: var(--text-s); }

@@ -113,7 +113,7 @@ De Engelse versie staat onder `/en/` met dezelfde structuur.
 - [x] Zinnen in Wesleys stem voor de schrijfstijl (staan in AGENTS.md)
 - [ ] Engelse vertaling nalezen (van Wesley)
 - [ ] Korte tekst "over mij" in eigen woorden (van Wesley)
-- [ ] Screenshots en foto's van de 4 projecten in goede resolutie (van Wesley)
+- [x] Screenshots en foto's van de 4 projecten (uit mijn vorige portfolio)
 - [ ] Profielfoto (van Wesley, optioneel)
 - [ ] Cv als pdf, bijgewerkt (van Wesley)
 

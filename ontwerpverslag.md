@@ -130,4 +130,4 @@ _(Wesley: laat een of twee mensen de belangrijkste taak doen zonder te helpen, b
 **Bronnen:**
 - Teksten komen uit mijn vorige portfolio (portfoliowesleysw.netlify.app), in mijn eigen stem herschreven.
 - Voorbeeldsites voor de sfeer van ronde 4: de Webflow-template "Daynight portfolio" en perryw-2023.webflow.io. Er is niets van overgenomen.
-- Er zijn geen beelden van anderen gebruikt.
+- Projectbeelden komen uit mijn vorige portfolio: eigen screenshots en foto's van de projecten. Feest op Tafel staat erop met akkoord van de klant en het team.

@@ -20,7 +20,7 @@ const t = ui[lang];
     <ul class="did" aria-label={t.didLabel}>{p.did[lang].map((d) => <li>{d}</li>)}</ul>
     <ul class="chips" aria-label={t.stackLabel}>{p.stack.map((s) => <li>{s}</li>)}</ul>
     {p.link && <a class="btn btn--ghost ext" href={p.link.href}>{p.link.label[lang]} ↗</a>}
-    <BrowserFrame src={p.image} alt={p.title[lang]} placeholder={t.screenshotSoon} />
+    <BrowserFrame shot={p.images[0]} lang={lang} placeholder={t.screenshotSoon} />
   </article>
 </li>
 <style>

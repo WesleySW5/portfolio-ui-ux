@@ -2,7 +2,7 @@
 
 UI/UX, individuele opdracht · Toegepaste Informatica, Thomas More Geel
 
-- Live site: _(URL volgt na deploy)_
+- Live site: https://wesley-steijvers-wolfs.netlify.app
 - Repo: https://github.com/WesleySW5/portfolio-ui-ux
 - Inhoudsplan: [content.md](content.md) · Werkafspraken: [AGENTS.md](AGENTS.md)
 

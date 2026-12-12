@@ -32,7 +32,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 
 ![Ronde 1](docs/verslag/ronde1-ABC.jpg)
 
-**Ronde 2: D level select, E nummerplaat, F playbook.** Thema's uit mijn hobby's: games, auto's en basketbal. Origineler, maar ook die koos ik niet. _(Wesley: zet hier in één zin waarom.)_
+**Ronde 2: D level select, E nummerplaat, F playbook.** Thema's uit mijn hobby's: games, auto's en basketbal. Origineler, maar te kinderachtig, en de structuur was niet goed: het thema nam het over van de inhoud.
 
 ![Ronde 2](docs/verslag/ronde2-DEF.jpg)
 

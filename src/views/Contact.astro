@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { links, type Lang } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
+---
+<Base lang={lang} title={`${t.nav.contact} · Wesley Steijvers Wolfs`} description={t.contactIntro} current="contact" alternate={o.contact}>
+  <div class="page-hero">
+    <h1>{t.contactTitle[0]}<span class="serif">{t.contactTitle[1]}</span></h1>
+    <p class="intro">{t.contactIntro}</p>
+  </div>
+  <div class="grid">
+    <ContactForm lang={lang} />
+    <aside aria-label={t.contactAside}>
+      <ul>
+        <li><a href={`mailto:${links.mail}`}>{links.mail}</a></li>
+        <li><a href={links.linkedin}>LinkedIn ↗</a></li>
+        <li><a href={links.github}>GitHub ↗</a></li>
+      </ul>
+    </aside>
+  </div>
+</Base>
+<style>
+  .grid { display: grid; gap: var(--space-xl); }
+  @media (--wide) { .grid { grid-template-columns: 3fr 2fr; } }
+  aside ul { list-style: none; padding: 0; border-top: var(--border) solid var(--color-border); }
+  aside li { border-bottom: var(--border) solid var(--color-border); }
+  aside a { display: flex; align-items: center; min-height: var(--tap); padding: var(--space-s) 0; text-decoration: none; overflow-wrap: anywhere; }
+  aside a:hover { color: var(--color-accent); }
+</style>

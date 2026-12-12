@@ -1,0 +1,26 @@
+---
+// Eén project als grote regel (homepagina). De hele regel is klikbaar.
+import type { Lang, Project } from '../data/projects';
+import { routes } from '../i18n/ui';
+interface Props { project: Project; index: number; lang: Lang }
+const { project: p, index, lang } = Astro.props;
+---
+<li class="item">
+  <span class="no" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <h3><a href={routes[lang].project(p.slug)}>{p.title[lang]}</a></h3>
+  <p class="info"><b>{p.stack.join(' · ')}</b>{p.team[lang]}, {p.status[lang]}</p>
+</li>
+<style>
+  .item { position: relative; display: grid; gap: var(--space-s) var(--space-l); padding: var(--space-l) 0; border-bottom: var(--border) solid var(--color-border); transition: padding var(--duration); }
+  @media (--wide) { .item { grid-template-columns: var(--row-number) 1fr var(--row-info); align-items: start; } }
+  .no { font-size: var(--text-s); color: var(--color-muted); padding-top: var(--space-s); }
+  h3 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-l); line-height: 1; letter-spacing: var(--tracking-tight); overflow-wrap: anywhere; hyphens: auto; transition: color var(--duration); }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  .info { font-size: var(--text-s); color: var(--color-muted); }
+  .info b { display: block; color: var(--color-text); font-weight: var(--weight-medium); }
+  .item:hover, .item:focus-within { padding-left: var(--space-m); }
+  .item:hover h3, .item:focus-within h3 { color: var(--color-accent); }
+  .item:focus-within { outline: var(--focus) solid var(--color-accent); outline-offset: var(--space-xs); }
+  h3 a:focus-visible { outline: none; }
+</style>

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectFilter from '../components/ProjectFilter.astro';
+import { projects, type Lang } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
+---
+<Base lang={lang} title={`${t.nav.projects} · Wesley Steijvers Wolfs`} description={t.projectsIntro} current="projects" alternate={o.projects}>
+  <div class="page-hero">
+    <h1>{t.projectsTitle[0]}<span class="serif">{t.projectsTitle[1]}</span></h1>
+    <p class="intro">{t.projectsIntro}</p>
+  </div>
+  <ProjectFilter lang={lang} />
+  <ul class="cards">{projects.map((p) => <ProjectCard project={p} lang={lang} />)}</ul>
+</Base>
+<style>
+  .cards { display: grid; gap: var(--space-l); padding: 0; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr)); }
+</style>

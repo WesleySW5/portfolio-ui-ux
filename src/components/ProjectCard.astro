@@ -1,0 +1,45 @@
+---
+// Projectkaart (projectenpagina): titel, uitleg, wat ik deed, technologie en een browservenster.
+import type { Lang, Project } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+import BrowserFrame from './BrowserFrame.astro';
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const t = ui[lang];
+---
+<li data-category={p.category}>
+  <article class="card">
+    <div class="top">
+      <div>
+        <h2><a href={routes[lang].project(p.slug)}>{p.title[lang]}</a></h2>
+        <p class="meta"><b>{p.stack.slice(0, 2).join(' · ')}</b> · {p.team[lang]}, {p.status[lang]}</p>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+    </div>
+    <p>{p.summary[lang]}</p>
+    <ul class="did" aria-label={t.didLabel}>{p.did[lang].map((d) => <li>{d}</li>)}</ul>
+    <ul class="chips" aria-label={t.stackLabel}>{p.stack.map((s) => <li>{s}</li>)}</ul>
+    {p.link && <a class="btn btn--ghost ext" href={p.link.href}>{p.link.label[lang]} ↗</a>}
+    <BrowserFrame src={p.image} alt={p.title[lang]} placeholder={t.screenshotSoon} />
+  </article>
+</li>
+<style>
+  li { list-style: none; }
+  .card { position: relative; height: 100%; display: flex; flex-direction: column; gap: var(--space-m); background: var(--color-surface); border: var(--border) solid var(--color-border); border-radius: var(--radius-l); padding: var(--space-l); transition: border-color var(--duration), transform var(--duration); }
+  .card:hover { border-color: var(--color-border-strong); transform: translateY(calc(var(--space-xs) * -1)); }
+  .card:focus-within { outline: var(--focus) solid var(--color-accent); outline-offset: var(--space-xs); }
+  .top { display: flex; justify-content: space-between; align-items: start; gap: var(--space-m); }
+  .top > div { min-width: 0; }
+  h2 { font-size: var(--text-card); font-weight: var(--weight-medium); letter-spacing: var(--tracking-heading); line-height: var(--leading-heading); overflow-wrap: anywhere; hyphens: auto; }
+  h2 a { text-decoration: none; }
+  h2 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-l); }
+  h2 a:focus-visible { outline: none; }
+  .meta { font-size: var(--text-s); color: var(--color-muted); }
+  .meta b { color: var(--color-text); font-weight: var(--weight-medium); }
+  .arrow { font-size: var(--text-card); color: var(--color-muted); transition: transform var(--duration), color var(--duration); }
+  .card:hover .arrow { color: var(--color-accent); transform: translateX(var(--space-xs)); }
+  .did { list-style: none; padding: 0; display: grid; gap: var(--space-xs); font-size: var(--text-s); color: var(--color-muted); }
+  .did li::before { content: "↳ "; color: var(--color-accent); }
+  .ext { position: relative; z-index: 1; align-self: flex-start; }
+  .card > :global(.browser) { margin-top: auto; }
+</style>

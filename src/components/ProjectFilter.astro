@@ -1,0 +1,50 @@
+---
+// Filter op soort project. Zonder JavaScript is alles zichtbaar (de knoppen blijven dan verborgen).
+// Statussen: alles, gefilterd, leeg (met een weg terug).
+import type { Lang } from '../data/projects';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const keys = ['all', 'web', 'game', 'hardware', 'design'] as const;
+---
+<div class="filter" data-filter hidden>
+  <p id="filter-label">{t.filterLabel}</p>
+  <div class="btns" role="group" aria-labelledby="filter-label">
+    {keys.map((k) => <button type="button" data-value={k} aria-pressed={k === 'all' ? 'true' : 'false'}>{t.filters[k]}</button>)}
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-status></p>
+</div>
+<div class="empty" data-empty hidden>
+  <p>{t.filterEmpty}</p>
+  <button type="button" class="btn btn--ghost" data-reset>{t.showAll}</button>
+</div>
+<script define:vars={{ lang }}>
+  const box = document.querySelector('[data-filter]');
+  const status = box.querySelector('[data-status]');
+  const empty = document.querySelector('[data-empty]');
+  const items = document.querySelectorAll('[data-category]');
+  const buttons = box.querySelectorAll('button');
+  const shown = (n) => lang === 'nl'
+    ? (n === 1 ? '1 project getoond.' : `${n} projecten getoond.`)
+    : (n === 1 ? '1 project shown.' : `${n} projects shown.`);
+  function apply(value) {
+    let n = 0;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
+    items.forEach((i) => { const show = value === 'all' || i.dataset.category === value; i.hidden = !show; if (show) n++; });
+    empty.hidden = n > 0;
+    status.textContent = n > 0 ? shown(n) : empty.querySelector('p').textContent;
+  }
+  box.hidden = false;
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value)));
+  empty.querySelector('[data-reset]').addEventListener('click', () => { apply('all'); buttons[0].focus(); });
+</script>
+<style>
+  .filter { margin-bottom: var(--space-l); }
+  .filter p { color: var(--color-muted); font-size: var(--text-s); margin-bottom: var(--space-s); }
+  .btns { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  button[data-value] { min-height: var(--tap); padding: 0 var(--space-m); border-radius: var(--radius-pill); background: transparent; color: var(--color-muted); border: var(--border) solid var(--color-border); font: inherit; font-size: var(--text-s); cursor: pointer; transition: color var(--duration), border-color var(--duration); }
+  button[data-value]:hover { color: var(--color-text); border-color: var(--color-border-strong); }
+  button[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  .empty { display: grid; gap: var(--space-m); justify-items: start; padding: var(--space-l); border: var(--border) dashed var(--color-border-strong); border-radius: var(--radius-l); color: var(--color-muted); }
+</style>

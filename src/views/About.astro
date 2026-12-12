@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { skills, experience, links, type Lang } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
+const title = lang === 'nl' ? ['Over ', 'mij'] : ['About ', 'me'];
+---
+<Base lang={lang} title={`${t.nav.about} · Wesley Steijvers Wolfs`} description={t.about} current="about" alternate={o.about}>
+  <div class="page-hero">
+    <p class="kicker">{t.kicker}</p>
+    <h1>{title[0]}<span class="serif">{title[1]}</span></h1>
+  </div>
+  <div class="grid">
+    <div class="text">{t.aboutLong.map((p) => <p>{p}</p>)}</div>
+    <aside>
+      <h2 class="label">{t.skillsLabel}</h2>
+      <ul class="chips">{skills.map((s) => <li>{s}</li>)}</ul>
+    </aside>
+  </div>
+  <section aria-labelledby="h-exp">
+    <h2 class="label" id="h-exp">{t.experienceLabel}</h2>
+    <ul class="exp">
+      {experience.map((e) => <li><b>{e.what[lang]}</b><span>{e.where}</span><span class="when">{e.when[lang]}</span></li>)}
+    </ul>
+  </section>
+</Base>
+<style>
+  .grid { display: grid; gap: var(--space-l); }
+  @media (--wide) { .grid { grid-template-columns: 3fr 2fr; } }
+  .text { display: grid; gap: var(--space-m); font-size: var(--text-card); line-height: 1.35; letter-spacing: -0.01em; max-width: 34ch; }
+  .text p:first-child { color: var(--color-text); }
+  .text p + p { color: var(--color-muted); }
+  h2.label { font: inherit; font-size: var(--text-s); margin-bottom: var(--space-m); }
+  .chips li { font-size: var(--text-s); padding: var(--space-xs) var(--space-m); }
+  .exp { list-style: none; padding: 0; }
+  .exp li { display: grid; gap: var(--space-xs) var(--space-l); padding: var(--space-m) 0; border-bottom: var(--border) solid var(--color-border); }
+  @media (--wide) { .exp li { grid-template-columns: 2fr 1fr 1fr; } }
+  .exp b { font-weight: var(--weight-medium); }
+  .when { color: var(--color-muted); }
+</style>

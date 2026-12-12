@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui, routes } from '../i18n/ui';
+const t = ui.nl;
+---
+<Base lang="nl" title="Pagina niet gevonden · Wesley Steijvers Wolfs" description={t.notFoundText} alternate={routes.en.home}>
+  <div class="page-hero">
+    <p class="kicker">404</p>
+    <h1>{t.notFoundTitle[0]}<span class="serif">{t.notFoundTitle[1]}</span></h1>
+    <p class="intro">{t.notFoundText}</p>
+    <p class="intro" lang="en">{ui.en.notFoundText}</p>
+  </div>
+  <div class="row">
+    <a class="btn" href={routes.nl.home}>{t.notFoundHome}</a>
+    <a class="btn btn--ghost" href={routes.nl.projects}>{t.ctaProjects}</a>
+    <a class="btn btn--ghost" href={routes.en.home} lang="en">{ui.en.notFoundHome}</a>
+  </div>
+</Base>

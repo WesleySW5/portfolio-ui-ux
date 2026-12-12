@@ -1,0 +1,18 @@
+---
+// Browservenster rond een screenshot. Zonder beeld: een duidelijke lege status.
+interface Props { src?: string; alt?: string; placeholder: string }
+const { src, alt = '', placeholder } = Astro.props;
+---
+<figure class="browser">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  {src ? <img src={src} alt={alt} loading="lazy" /> : <div class="empty"><span>{placeholder}</span></div>}
+</figure>
+<style>
+  .browser { border-radius: var(--radius-s); border: var(--border) solid var(--color-border); background: var(--color-bg); overflow: hidden; }
+  .bar { display: flex; gap: var(--space-xs); padding: var(--space-s) var(--space-m); background: var(--color-surface-raised); border-bottom: var(--border) solid var(--color-border); }
+  .bar i { width: var(--space-s); height: var(--space-s); border-radius: 50%; background: var(--color-dot-close); }
+  .bar i:nth-child(2) { background: var(--color-dot-min); }
+  .bar i:nth-child(3) { background: var(--color-dot-max); }
+  img, .empty { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
+  .empty { display: grid; place-items: center; color: var(--color-muted); font-size: var(--text-xs); background: radial-gradient(circle at 70% 30%, var(--color-surface-raised), var(--color-bg)); }
+</style>

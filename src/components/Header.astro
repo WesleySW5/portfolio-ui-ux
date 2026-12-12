@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+interface Props { lang: Lang; current?: string; alternate: string }
+const { lang, current, alternate } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const items = [
+  { key: 'projects', href: r.projects, label: t.nav.projects },
+  { key: 'about', href: r.about, label: t.nav.about },
+  { key: 'contact', href: r.contact, label: t.nav.contact },
+];
+---
+<header>
+  <div class="wrap bar">
+    <a class="logo" href={r.home} aria-current={current === 'home' ? 'page' : undefined}>Wesley S. W.</a>
+    <nav aria-label={t.nav.label}>
+      <ul>
+        {items.map((i) => (
+          <li><a href={i.href} aria-current={current === i.key ? 'page' : undefined}>{i.label}</a></li>
+        ))}
+        <li>
+          <a href={alternate} hreflang={lang === 'nl' ? 'en' : 'nl'} lang={lang === 'nl' ? 'en' : 'nl'}>
+            <span aria-hidden="true">{t.nav.switchLangShort}</span><span class="visually-hidden">{t.nav.switchLang}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-s); padding-top: var(--space-m); padding-bottom: var(--space-m); }
+  .logo { display: inline-flex; align-items: center; gap: var(--space-s); min-height: var(--tap); font-family: var(--font-display); font-weight: var(--weight-bold); text-decoration: none; }
+  .logo::before { content: ""; width: var(--space-m); height: var(--space-m); border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 var(--space-m) var(--color-accent); }
+  ul { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; padding: 0; }
+  nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-m); border-radius: var(--radius-pill); text-decoration: none; font-size: var(--text-s); color: var(--color-muted); transition: color var(--duration), background var(--duration); }
+  nav a:hover { color: var(--color-text); }
+  nav a[aria-current="page"] { background: var(--color-accent); color: var(--color-on-accent); }
+</style>

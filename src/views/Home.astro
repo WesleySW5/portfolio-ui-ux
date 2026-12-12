@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import { projects, skills, links, type Lang } from '../data/projects';
+import { ui, routes } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
+---
+<Base lang={lang} title="Wesley Steijvers Wolfs" description={t.about} current="home" alternate={o.home}>
+  <div class="hero">
+    <p class="kicker">{t.kicker}</p>
+    <h1>Wesley<br /><span class="outline">Steijvers</span><br />Wolfs</h1>
+    <div class="bottom">
+      <p class="lead">{t.heroLead[0]}<span class="serif">{t.heroLead[1]}</span>{t.heroLead[2]}</p>
+      <div class="row"><a class="btn" href={r.projects}>{t.ctaProjects}</a><a class="btn btn--ghost" href={r.contact}>{t.ctaContact}</a></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-projects">
+    <h2 class="label" id="h-projects"><span>{t.sectionProjects}</span><span aria-hidden="true">{String(projects.length).padStart(2, '0')}</span></h2>
+    <ul class="list">{projects.map((p, i) => <ProjectRow project={p} index={i} lang={lang} />)}</ul>
+  </section>
+
+  <section aria-labelledby="h-about">
+    <h2 class="label" id="h-about"><span>{t.sectionAbout}</span><span aria-hidden="true">Geel</span></h2>
+    <div class="about">
+      <p class="big">{t.about}</p>
+      <div>
+        <ul class="chips skills" aria-label={t.skillsLabel}>{skills.map((s) => <li>{s}</li>)}</ul>
+        <p><a class="more" href={r.about}>{t.nav.about} →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-contact">
+    <h2 class="label" id="h-contact"><span>{t.sectionContact}</span><span aria-hidden="true">{t.contactAside}</span></h2>
+    <p class="cta"><a href={r.contact}>{t.sayHello[0]}<span class="serif">{t.sayHello[1]}</span>{t.sayHello[2]}</a></p>
+  </section>
+</Base>
+<style>
+  .hero { padding: var(--space-xl) 0 0; }
+  .kicker { color: var(--color-muted); font-size: var(--text-s); }
+  h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: 0.85; letter-spacing: var(--tracking-tight); margin-top: var(--space-m); overflow-wrap: anywhere; }
+  .outline { color: transparent; -webkit-text-stroke: var(--border) var(--color-muted); }
+  .bottom { display: grid; gap: var(--space-l); margin-top: var(--space-l); align-items: end; }
+  @media (--wide) { .bottom { grid-template-columns: 1fr auto; } }
+  .lead { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--text-l); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); max-width: 20ch; }
+  .list { list-style: none; padding: 0; }
+  h2.label { font: inherit; font-size: var(--text-s); }
+  .about { display: grid; gap: var(--space-l); padding-top: var(--space-l); }
+  @media (--wide) { .about { grid-template-columns: 1fr 1fr; } }
+  .big { font-family: var(--font-display); font-weight: var(--weight-medium); font-size: var(--text-l); line-height: var(--leading-heading); letter-spacing: var(--tracking-heading); }
+  .skills li { font-size: var(--text-s); padding: var(--space-xs) var(--space-m); }
+  .more { display: inline-flex; align-items: center; min-height: var(--tap); margin-top: var(--space-m); color: var(--color-muted); }
+  .more:hover { color: var(--color-accent); }
+  .cta { padding-top: var(--space-l); }
+  .cta a { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); text-decoration: none; overflow-wrap: anywhere; }
+  .cta a:hover { color: var(--color-accent); }
+</style>

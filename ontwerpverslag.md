@@ -36,7 +36,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 
 ![Ronde 2](docs/verslag/ronde2-DEF.jpg)
 
-**Ronde 3D: G kamer, H eilanden, I straat.** Ik wou iets speciaals en probeerde een echte 3D-scène in Three.js. Uiteindelijk liet ik 3D vallen. _(Wesley: zet hier in één zin waarom.)_
+**Ronde 3D: G kamer, H eilanden, I straat.** Ik wou iets speciaals en probeerde een echte 3D-scène in Three.js. Uiteindelijk liet ik 3D vallen: je moet er iets heel specifieks voor kiezen, en het kan de website snel minder gebruiksvriendelijk maken.
 
 ![3D-richtingen](docs/verslag/ronde-3d-GHI.jpg)
 
@@ -78,7 +78,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 
 **Mijn eigen zinnen.** AI schreef een eerste versie van de schrijfstijl in AGENTS.md. De zin over PixelPanzer schreef ik zelf: _"Bij PixelPanzer ging de meeste tijd naar de code zelf, en nog veel tijd naar alles samenvoegen in GitHub."_ Dat is wat er echt gebeurde, en dat staat nu ook op de site.
 
-**3D eruit.** Ik vroeg zelf om 3D en liet AI drie scènes bouwen. Na het bekijken koos ik om het weg te laten.
+**3D eruit.** Ik vroeg zelf om 3D en liet AI drie scènes bouwen. Na het bekijken liet ik het weg, omdat 3D een heel specifiek concept vraagt en de site snel minder gebruiksvriendelijk maakt.
 
 **Combineren in plaats van kiezen.** AI stelde drie losse richtingen voor (J, K, L). Ik koos twee ervan en liet ze samenvoegen tot M.
 

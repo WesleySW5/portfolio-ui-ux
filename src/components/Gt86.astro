@@ -1,0 +1,21 @@
+---
+// Lijntekening van een Toyota GT86 (zijaanzicht). Decoratief: verborgen voor schermlezers.
+// Kleur volgt currentColor, grootte via de class van de ouder.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<svg class:list={['gt86', className]} viewBox="40 20 350 104" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <path d="M67,100 L57,99 Q50,98 49,90 L49,76 Q49,68 54,64 L57,57 L68,53 L116,51 Q148,34 185,33 Q216,33 246,49 L262,55 Q322,57 352,65 Q373,70 380,79 L381,90 Q379,99 371,100 L328,100 A28,28 0 1 0 272,100 L123,100 A28,28 0 1 0 67,100 Z" />
+  <path d="M130,50 Q152,38 183,37 Q214,37 237,51 Z" />
+  <path d="M201,37.5 L203,51" />
+  <path d="M244,51 L251,49 L252,55" />
+  <path d="M265,62 Q300,58 334,65" />
+  <path d="M132,70 Q200,66 268,69" />
+  <path d="M354,68 Q368,70 377,77" />
+  <path d="M51,71 L61,66" />
+  <circle cx="95" cy="96" r="22" /><circle cx="95" cy="96" r="10" />
+  <circle cx="300" cy="96" r="22" /><circle cx="300" cy="96" r="10" />
+</svg>
+<style>
+  .gt86 { display: block; width: 100%; height: auto; color: var(--color-accent); }
+</style>

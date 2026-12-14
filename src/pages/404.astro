@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ui, routes } from '../i18n/ui';
+import Gt86 from '../components/Gt86.astro';
 const t = ui.nl;
 ---
 <Base lang="nl" title="Pagina niet gevonden · Wesley Steijvers Wolfs" description={t.notFoundText} alternate={routes.en.home}>
   <div class="page-hero">
+    <Gt86 class="car" />
     <p class="kicker">404</p>
     <h1>{t.notFoundTitle[0]}<span class="serif">{t.notFoundTitle[1]}</span></h1>
     <p class="intro">{t.notFoundText}</p>
@@ -16,3 +18,9 @@ const t = ui.nl;
     <a class="btn btn--ghost" href={routes.en.home} lang="en">{ui.en.notFoundHome}</a>
   </div>
 </Base>
+<style>
+  /* De GT86 rijdt het beeld binnen. Met 'beperk beweging' staat hij meteen stil. */
+  .page-hero :global(.car) { max-width: var(--car-large); margin-bottom: var(--space-l); animation: drive-in var(--duration-drive) ease-out both; }
+  @keyframes drive-in { from { transform: translateX(-30%); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .page-hero :global(.car) { animation: none; } }
+</style>

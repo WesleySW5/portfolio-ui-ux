@@ -78,7 +78,10 @@
   --row-number: 4rem;
   --row-info: 18rem;
   --card-min: 28rem;
+  --car-large: 24rem;
+  --car-small: 3.5rem;
 
   /* Beweging */
   --duration: 0.2s;
+  --duration-drive: 0.9s;
 }

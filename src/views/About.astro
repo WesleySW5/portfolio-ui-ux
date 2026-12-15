@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Gt86 from '../components/Gt86.astro';
 import { skills, experience, links, type Lang } from '../data/projects';
 import { ui, routes } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -8,8 +9,11 @@ const t = ui[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
 const title = lang === 'nl' ? ['Over ', 'mij'] : ['About ', 'me'];
 ---
 <Base lang={lang} title={`${t.nav.about} · Wesley Steijvers Wolfs`} description={t.about} current="about" alternate={o.about}>
-  <div class="page-hero">
-    <p class="kicker">{t.kicker}</p>
+  <div class="page-hero page-hero--accent">
+    <div class="hero-track">
+      <p class="kicker">{t.kicker}</p>
+      <Gt86 class="track-car" />
+    </div>
     <h1>{title[0]}<span class="serif">{title[1]}</span></h1>
   </div>
   <div class="grid">

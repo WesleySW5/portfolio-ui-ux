@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Gt86 from '../components/Gt86.astro';
 import BrowserFrame from '../components/BrowserFrame.astro';
 import { projects, type Lang, type Project } from '../data/projects';
 import { ui, routes } from '../i18n/ui';
@@ -10,8 +11,11 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
 ---
 <Base lang={lang} title={`${p.title[lang]} · Wesley Steijvers Wolfs`} description={p.summary[lang]} current="projects" alternate={o.project(p.slug)}>
   <p class="back"><a href={r.projects}>{t.backToProjects}</a></p>
-  <div class="page-hero">
-    <p class="kicker">{p.team[lang]} · {p.status[lang]}</p>
+  <div class="page-hero page-hero--accent">
+    <div class="hero-track">
+      <p class="kicker">{p.team[lang]} · {p.status[lang]}</p>
+      <Gt86 class="track-car" />
+    </div>
     <h1>{p.title[lang]}</h1>
     <p class="intro">{p.summary[lang]}</p>
   </div>

@@ -1,46 +1,102 @@
 ---
 // Lijntekening van een Toyota GT86 (zijaanzicht). Decoratief: verborgen voor schermlezers.
 // Kleur volgt currentColor, grootte via de class van de ouder.
-// spokes: spaken in de wielen (zodat je ze ziet draaien). beam: ruimte en vorm voor een lichtbundel voor de koplamp.
-interface Props { class?: string; spokes?: boolean; beam?: boolean }
-const { class: className, spokes = false, beam = false } = Astro.props;
-const viewBox = beam ? '40 20 470 104' : '40 20 350 104';
-const spokeLines = [0, 72, 144, 216, 288];
+interface Props { class?: string; compact?: boolean; driving?: boolean }
+const { class: className, compact = false, driving = false } = Astro.props;
 ---
-<svg class:list={['gt86', className]} viewBox={viewBox} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-  {beam && (
-    <>
-      <defs>
-        <linearGradient id="gt86-beam" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stop-color="currentColor" stop-opacity="0.55" />
-          <stop offset="1" stop-color="currentColor" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-      <polygon class="beam" points="376,72 505,52 505,100" fill="url(#gt86-beam)" stroke="none" />
-    </>
-  )}
-  <g class="body">
-    <path d="M67,100 L57,99 Q50,98 49,90 L49,76 Q49,68 54,64 L57,57 L68,53 L116,51 Q148,34 185,33 Q216,33 246,49 L262,55 Q322,57 352,65 Q373,70 380,79 L381,90 Q379,99 371,100 L328,100 A28,28 0 1 0 272,100 L123,100 A28,28 0 1 0 67,100 Z" />
-    <path d="M130,50 Q152,38 183,37 Q214,37 237,51 Z" />
-    <path d="M201,37.5 L203,51" />
-    <path d="M244,51 L251,49 L252,55" />
-    <path d="M265,62 Q300,58 334,65" />
-    <path d="M132,70 Q200,66 268,69" />
-    <path class="lamp" d="M354,68 Q368,70 377,77" />
-    <path d="M51,71 L61,66" />
+<svg class:list={['gt86', className, { driving }]} viewBox="0 0 420 140" fill="none" stroke="currentColor" stroke-width={compact ? 5 : 2.4} stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
+  <g class="bodywork">
+    <!-- Dakboog, lange motorkap en de uitsparingen voor de wielen -->
+    <path d="M12 61 L17 48 L53 44
+      C80 38 115 18 153 12 C174 8 203 8 221 13
+      C242 18 268 36 291 50
+      C328 52 365 55 388 64 L405 76 L410 85
+      L407 94 L410 107 L412 113 L367 115
+      L366 99 A35 35 0 0 0 296 99 L295 115
+      L123 115 L122 99 A35 35 0 0 0 52 99 L51 110
+      L23 104 L12 96 L8 76 L12 70 Z" />
+    <path d="M19 48 L10 40 L37 41 L44 45" />
+
+    <!-- De achterste zijruit loopt uit in een punt boven de wielkast. -->
+    <path d="M93 42 Q137 17 174 16 C213 14 226 18 271 52
+      L153 50 Q119 49 93 42 Z M154 19 L147 49" />
+
+    {!compact && (
+      <g stroke-width="1.45">
+        <!-- Raamstijl, spiegel en deur -->
+        <path d="M161 18 L155 49 M227 17 Q251 30 277 51 L291 50" />
+        <path d="M260 54 L254 47 Q250 39 240 42 L236 47 Q237 51 248 50 L252 54 Z" fill="var(--color-bg)" />
+        <path d="M155 51 C151 67 141 88 149 101 Q151 105 165 105
+          L263 104 Q270 103 271 92 L274 62 L270 53" />
+        <path d="M160 59 h14 l-3 3 h-11 Z M129 110 L289 109" />
+
+        <!-- Achterlicht, brede schouder en dorpel -->
+        <path d="M15 54 L47 52 L36 62 L13 65 M14 59 L34 57
+          M10 73 L36 72 M14 94 L46 100 L51 106" />
+        <path d="M39 64 C72 48 101 50 128 59 L147 62
+          M125 84 Q161 103 260 93" />
+        <circle cx="74" cy="50" r="6" />
+
+        <!-- Spatbord met ronde badge, koplamp en luchtinlaat -->
+        <path d="M279 62 L302 59 L294 65 L280 66 Z M299 56 Q333 49 365 61" />
+        <circle cx="290" cy="70" r="3.5" />
+        <path d="M403 75 Q387 66 367 65 L380 76 L406 80
+          M376 69 L385 74 L399 76 M370 90 L379 85 L397 88
+          L390 104 L375 105 L382 94 Z M410 85 L400 90 L404 106
+          M368 110 L409 108" />
+      </g>
+    )}
+    {driving && (
+      <g class="headlights" stroke="none" pointer-events="none">
+        <defs>
+          <linearGradient id="gt86-beam">
+            <stop stop-color="currentColor" stop-opacity="0.9" />
+            <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M402 74 L490 56 V108 L404 80 Z" fill="url(#gt86-beam)" />
+        <path d="M403 75 Q387 66 367 65 L380 76 L406 80 Z" fill="var(--color-headlight)" />
+      </g>
+    )}
   </g>
-  {[95, 300].map((cx) => (
-    <g class="wheel">
-      <circle cx={cx} cy="96" r="22" /><circle cx={cx} cy="96" r="10" />
-      {spokes && spokeLines.map((a) => {
-        const rad = (a * Math.PI) / 180;
-        return <line x1={cx + 10 * Math.cos(rad)} y1={96 + 10 * Math.sin(rad)} x2={cx + 18 * Math.cos(rad)} y2={96 + 18 * Math.sin(rad)} stroke-width="2" />;
-      })}
+
+  {[87, 331].map(x => (
+    <g transform={`translate(${x} 101)`}>
+      <circle r="30" />
+      <circle r={compact ? 14 : 21} />
+      {!compact && (
+        <g class="spokes" stroke-width="1.4">
+          <circle r="5" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <path transform={`rotate(${72 * i})`} d="M-9 -19 L-2 -5 H2 L9 -19 M0 -5 V-10 L5 -20" />
+          ))}
+        </g>
+      )}
     </g>
   ))}
 </svg>
 <style>
-  .gt86 { display: block; width: 100%; height: auto; color: var(--color-accent); overflow: visible; }
-  .beam { opacity: 0; transition: opacity var(--duration); }
-  .wheel { transform-box: fill-box; transform-origin: center; }
+  :where(.gt86) { display: block; width: 100%; height: auto; color: var(--color-accent); }
+  .driving { overflow: visible; }
+  .headlights { opacity: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .driving, .driving .spokes {
+      animation: arrive var(--duration-drive) cubic-bezier(.25, .6, .35, 1) both;
+    }
+    .driving .spokes { animation-name: roll; }
+    .driving .bodywork {
+      transform-origin: 50% 72%;
+      animation: brake var(--duration-drive) ease-in-out both;
+    }
+  }
+
+  /* De afgelegde afstand is 420 eenheden bij een wielstraal van 30. */
+  @keyframes arrive { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+  @keyframes roll { from { transform: rotate(-14rad); } to { transform: rotate(0); } }
+  @keyframes brake {
+    0%, 52%, 100% { transform: rotate(0); }
+    76% { transform: rotate(1deg); }
+    91% { transform: rotate(-0.2deg); }
+  }
 </style>

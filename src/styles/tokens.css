@@ -6,6 +6,7 @@
   Componenten gebruiken altijd var(--...). Zie AGENTS.md.
 */
 :root {
+  color-scheme: dark;
   /* Kleur: achtergrond en vlakken */
   --color-bg: #08090a;
   --color-surface: #121315;
@@ -19,6 +20,7 @@
   --color-muted: #a8a29e;
 
   /* Kleur: accent (blauw uit mijn vorige portfolio) */
+  --color-headlight: #e6fbff;
   --color-accent: #42bfdd;
   --color-on-accent: #08090a;
   --color-spot: rgb(66 191 221 / 0.14);
@@ -69,6 +71,7 @@
   --focus: 2px;
 
   /* Maten */
+  --theme-icon: 1.375rem;
   --tap: 2.75rem; /* minimale klikzone: 44 px */
   --max: 74rem;
   --measure: 44ch;
@@ -79,12 +82,38 @@
   --row-info: 18rem;
   --card-min: 28rem;
   --car-large: 24rem;
+  --car-accent: 30rem;
+  --hero-space: clamp(2rem, 5vw, 4rem);
+  --text-driver: clamp(3rem, 11vw, 8rem);
+  --tracking-label: 0.09em;
+  --stripe-width: 1.5rem;
+  --stripe-angle: -18deg;
+  --stripe-pattern: repeating-linear-gradient(90deg, currentColor 0 22%, transparent 22% 39%);
+  --car-page: clamp(7rem, 12vw, 10rem);
   --car-small: 3.5rem;
-  --car-hero: 26rem;
-  --dip: 1.5deg;
 
   /* Beweging */
   --duration: 0.2s;
+  --duration-flash: 0.36s;
   --duration-drive: 0.9s;
-  --ease-brake: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #ffffff;
+  --color-surface: #f5f8fa;
+  --color-surface-raised: #e8eef2;
+  --color-border: rgb(8 28 40 / 0.15);
+  --color-border-strong: rgb(8 28 40 / 0.32);
+  --color-dot: rgb(8 28 40 / 0.09);
+  --color-text: #10191e;
+  --color-muted: #455660;
+  --color-headlight: var(--color-accent);
+  --color-accent: #00647d;
+  --color-on-accent: #ffffff;
+  --color-spot: rgb(66 191 221 / 0.1);
+  --color-error: #a61e32;
+  --color-error-bg: rgb(166 30 50 / 0.06);
+  --color-success: #12633e;
+  --color-success-bg: rgb(18 99 62 / 0.06);
 }

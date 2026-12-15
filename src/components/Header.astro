@@ -14,6 +14,15 @@ const items = [
 <header>
   <div class="wrap bar">
     <a class="logo" href={r.home} aria-current={current === 'home' ? 'page' : undefined}>Wesley S. W.</a>
+    <button id="theme-toggle" type="button" aria-label={t.lightMode} aria-pressed="false" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <g class="sun">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5L19 19 M5 19l1.5-1.5 M17.5 6.5L19 5" />
+        </g>
+        <path class="moon" d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z" />
+      </svg>
+    </button>
     <nav aria-label={t.nav.label}>
       <ul>
         {items.map((i) => (
@@ -28,10 +37,51 @@ const items = [
     </nav>
   </div>
 </header>
+<script is:inline>
+  {
+    const toggle = document.getElementById('theme-toggle');
+    const page = document.documentElement;
+    toggle.setAttribute('aria-pressed', String(page.dataset.theme === 'light'));
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const light = page.dataset.theme !== 'light';
+      page.dataset.theme = light ? 'light' : 'dark';
+      toggle.setAttribute('aria-pressed', String(light));
+      try {
+        localStorage.setItem('portfolio-theme', page.dataset.theme);
+      } catch {
+        // De schakelaar werkt ook als de browser opslag blokkeert.
+      }
+    });
+  }
+</script>
 <style>
+  button {
+    display: grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    margin-left: auto;
+    border: var(--border) solid var(--color-border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--color-bg);
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  button:hover { color: var(--color-accent); border-color: currentColor; }
+  button svg { width: var(--theme-icon); }
+  button[aria-pressed="false"] .moon, button[aria-pressed="true"] .sun { display: none; }
+  @media (--wide) { nav { margin-left: var(--space-s); } }
   .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-s); padding-top: var(--space-m); padding-bottom: var(--space-m); }
   .logo { display: inline-flex; align-items: center; gap: var(--space-s); min-height: var(--tap); font-family: var(--font-display); font-weight: var(--weight-bold); text-decoration: none; }
-  .logo::before { content: ""; width: var(--space-m); height: var(--space-m); border-radius: 50%; background: var(--color-accent); box-shadow: 0 0 var(--space-m) var(--color-accent); }
+  .logo::before {
+    content: "";
+    width: var(--stripe-width);
+    height: var(--space-m);
+    color: var(--color-accent);
+    background: var(--stripe-pattern);
+    transform: skewX(var(--stripe-angle));
+  }
   ul { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; padding: 0; }
   nav a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-m); border-radius: var(--radius-pill); text-decoration: none; font-size: var(--text-s); color: var(--color-muted); transition: color var(--duration), background var(--duration); }
   nav a:hover { color: var(--color-text); }

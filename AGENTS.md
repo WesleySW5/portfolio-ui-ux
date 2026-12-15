@@ -12,6 +12,7 @@ Structuur, volgorde en inhoud: zie `content.md`. Verzin geen inhoud die daar nie
 - Astro, statisch gegenereerd. Alle inhoud staat in de HTML die de server stuurt, niet pas na JavaScript.
 - JavaScript alleen waar het echt nodig is (contactformulier, projectfilter), en de pagina werkt ook zonder.
 - Online via Netlify. Het contactformulier gebruikt Netlify Forms (`data-netlify`, met honeypot).
+- Thema: donker standaard, met een schakelaar voor een lichte modus (`data-theme="light"` op `<html>`, keuze in localStorage). De lichte kleuren staan ook in `tokens.css`.
 - Talen: Nederlands op `/`, Engels onder `/en/`. Teksten in `src/i18n/ui.ts` en `src/data/projects.ts`. De Engelse vertaling is door AI gemaakt; Wesley leest ze na.
 - `npm run check:tokens` controleert dat er geen losse waarden buiten `tokens.css` staan. Breakpoints zijn `@custom-media` in `tokens.css` (bv. `--wide`).
 
@@ -41,7 +42,7 @@ Structuur, volgorde en inhoud: zie `content.md`. Verzin geen inhoud die daar nie
 - Geen rij van drie kaarten met iconen, geen emoji als iconen.
 - Geen verzonnen cijfers, logo's, reviews of projecten.
 - Eén zachte blauwe spotlight op de achtergrond die de muis volgt (uit bij reduced motion en touch). Geen glow, glassmorphism of schaduw op kaarten en knoppen.
-- De GT86-lijntekening (`src/components/Gt86.astro`) is het enige beeldmerk: op de home (inrijden en koplampen), op de 404 en klein in de footer. Niet op andere pagina's zetten. Animaties gaan uit bij `prefers-reduced-motion`.
+- De GT86-lijntekening (`src/components/Gt86.astro`) is het enige beeldmerk: op de home (met snelheidsmeter, inrijden en koplampen), klein bovenaan de andere pagina's, op de 404 en in de footer. Animaties gaan uit bij `prefers-reduced-motion`.
 - Geen balk met voortgangsbalken voor vaardigheden ("Python 80 %").
 - Geen typemachine-effect in de intro.
 

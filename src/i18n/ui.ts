@@ -8,6 +8,7 @@ export const routes = {
 
 export const ui = {
   nl: {
+    lightMode: 'Lichte modus',
     skip: 'Ga naar de inhoud',
     nav: { label: 'Hoofdmenu', projects: 'Projecten', about: 'Over mij', contact: 'Contact', switchLang: 'English', switchLangShort: 'EN' },
     kicker: '3de jaar Toegepaste Informatica · Thomas More Geel',
@@ -62,6 +63,7 @@ export const ui = {
     footer: 'Wesley Steijvers Wolfs · Geel',
   },
   en: {
+    lightMode: 'Light mode',
     skip: 'Skip to content',
     nav: { label: 'Main menu', projects: 'Projects', about: 'About', contact: 'Contact', switchLang: 'Nederlands', switchLangShort: 'NL' },
     kicker: '3rd year Applied Computer Science · Thomas More Geel',

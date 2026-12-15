@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Gt86 from '../components/Gt86.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { links, type Lang } from '../data/projects';
 import { ui, routes } from '../i18n/ui';
@@ -8,7 +9,10 @@ const { lang } = Astro.props;
 const t = ui[lang]; const o = routes[lang === 'nl' ? 'en' : 'nl'];
 ---
 <Base lang={lang} title={`${t.nav.contact} · Wesley Steijvers Wolfs`} description={t.contactIntro} current="contact" alternate={o.contact}>
-  <div class="page-hero">
+  <div class="page-hero page-hero--accent">
+    <div class="hero-track">
+      <Gt86 class="track-car" />
+    </div>
     <h1>{t.contactTitle[0]}<span class="serif">{t.contactTitle[1]}</span></h1>
     <p class="intro">{t.contactIntro}</p>
   </div>

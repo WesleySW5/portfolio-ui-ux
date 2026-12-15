@@ -22,7 +22,17 @@ const t = ui[lang];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="dark light" />
+    <script is:inline>
+      // Pas de opgeslagen keuze toe voor de eerste weergave.
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+        }
+      } catch {
+        // Zonder lokale opslag start de pagina in het donkere thema.
+      }
+    </script>
     <link rel="alternate" hreflang={lang === 'nl' ? 'en' : 'nl'} href={alternate} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

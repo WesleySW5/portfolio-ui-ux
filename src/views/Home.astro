@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectRow from '../components/ProjectRow.astro';
 import Gt86 from '../components/Gt86.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { projects, skills, links, type Lang } from '../data/projects';
 import { ui, routes } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -11,13 +11,29 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
 <Base lang={lang} title="Wesley Steijvers Wolfs" description={t.about} current="home" alternate={o.home}>
   <div class="hero">
     <p class="kicker">{t.kicker}</p>
-    <div class="top">
+    <div class="hero-title">
       <h1>Wesley<br /><span class="outline">Steijvers</span><br />Wolfs</h1>
-      <Gt86 class="hero-car" spokes beam />
+      <div class="instrument" aria-hidden="true">
+        <svg class="dial" viewBox="0 0 420 184" fill="none" focusable="false">
+          <path d="M24 176 A188 188 0 0 1 396 176" stroke="currentColor" />
+          {Array.from({ length: 41 }, (_, tick) => (
+            <path
+              transform={`rotate(${tick * 4 - 80} 210 202)`}
+              d={tick % 5 === 0 ? 'M210 20 V42' : 'M210 20 V29'}
+              stroke="currentColor"
+              stroke-width={tick % 5 === 0 ? 4 : 2}
+              class:list={{ high: tick >= 35 }}
+            />
+          ))}
+          <path class="high" d="M367 111 A182 182 0 0 1 389 170" stroke="currentColor" stroke-width="7" />
+          <path class="needle" d="M205 163 L313 75 L217 163 Z" fill="currentColor" />
+        </svg>
+        <div class="driveway"><Gt86 driving /></div>
+      </div>
     </div>
     <div class="bottom">
       <p class="lead">{t.heroLead[0]}<span class="serif">{t.heroLead[1]}</span>{t.heroLead[2]}</p>
-      <div class="row"><a class="btn btn--main" href={r.projects}>{t.ctaProjects}</a><a class="btn btn--ghost" href={r.contact}>{t.ctaContact}</a></div>
+      <div class="row"><a class="btn btn--ghost projects-link" href={r.projects}>{t.ctaProjects}</a><a class="btn" href={r.contact}>{t.ctaContact}</a></div>
     </div>
   </div>
 
@@ -43,30 +59,28 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
   </section>
 </Base>
 <style>
-  .hero { padding: var(--space-xl) 0 0; }
+  .hero { padding: var(--hero-space) 0 0; }
   .kicker { color: var(--color-muted); font-size: var(--text-s); }
-  h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: 0.85; letter-spacing: var(--tracking-tight); margin-top: var(--space-m); overflow-wrap: anywhere; }
-  .top { display: grid; gap: var(--space-l); align-items: end; }
-  @media (--wide) { .top { grid-template-columns: 1fr minmax(0, var(--car-hero)); } }
-  .top :global(.hero-car) { max-width: var(--car-hero); }
-
-  /* GT86: rijdt één keer binnen, remt af met een kleine duik van de neus, en de wielen stoppen met draaien. */
-  .top :global(.hero-car) { animation: car-drive var(--duration-drive) var(--ease-brake) both; }
-  .top :global(.hero-car .wheel) { animation: car-wheel var(--duration-drive) var(--ease-brake) both; }
-  .top :global(.hero-car .body) { transform-box: view-box; transform-origin: 12% 94%; animation: car-dip var(--duration-drive) ease-out both; }
-  @keyframes car-drive { from { transform: translateX(-60vw); opacity: 0; } 15% { opacity: 1; } to { transform: none; } }
-  @keyframes car-wheel { from { transform: rotate(-2000deg); } to { transform: none; } }
-  @keyframes car-dip { 0%, 78% { transform: none; } 90% { transform: rotate(var(--dip)); } 100% { transform: none; } }
-
-  /* Koplampen: aan als je over de auto of de hoofdknop gaat, of de knop met het toetsenbord kiest. */
-  .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.beam) { opacity: 1; animation: car-flash var(--duration-drive) ease-out; }
-  .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.lamp) { stroke-width: 4; }
-  @keyframes car-flash { 0% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: 0.2; } 45%, 100% { opacity: 1; } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .top :global(.hero-car), .top :global(.hero-car .wheel), .top :global(.hero-car .body) { animation: none; }
-    .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.beam) { animation: none; }
+  .hero-title { display: grid; align-items: end; gap: var(--space-m); margin-top: var(--space-m); }
+  .instrument { width: min(100%, var(--car-accent)); border-bottom: var(--border) solid var(--color-border-strong); }
+  .driveway { overflow: hidden; padding-right: 15%; }
+  .hero:has(.driveway:hover, .projects-link:hover, .projects-link:focus) :global(.headlights) {
+    opacity: 1;
+    animation: flash var(--duration-flash) ease-out;
   }
+  @keyframes flash {
+    0% { opacity: 0; }
+    18%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .dial { display: none; color: var(--color-border-strong); }
+  .high, .needle { color: var(--color-accent); }
+  @media (--wide) {
+    .hero-title { grid-template-columns: minmax(0, 1fr) 42%; }
+    .instrument { align-self: center; justify-self: end; }
+    .dial { display: block; width: 85%; margin-bottom: -5%; }
+  }
+  h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-driver); line-height: 0.85; letter-spacing: var(--tracking-tight); overflow-wrap: anywhere; }
   .outline { color: transparent; -webkit-text-stroke: var(--border) var(--color-muted); }
   .bottom { display: grid; gap: var(--space-l); margin-top: var(--space-l); align-items: end; }
   @media (--wide) { .bottom { grid-template-columns: 1fr auto; } }

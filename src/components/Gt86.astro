@@ -46,6 +46,10 @@ const { class: className, compact = false, driving = false } = Astro.props;
           M368 110 L409 108" />
       </g>
     )}
+    <g class="running-lights" stroke="none">
+      <path d="M14 54 L47 52 L36 62 L13 65 Z" fill="var(--color-taillight)" />
+      <path d="M403 75 Q387 66 367 65 L380 76 L406 80 Z" fill="var(--color-headlight)" />
+    </g>
     {driving && (
       <g class="headlights" stroke="none" pointer-events="none">
         <defs>
@@ -61,7 +65,7 @@ const { class: className, compact = false, driving = false } = Astro.props;
   </g>
 
   {[87, 331].map(x => (
-    <g transform={`translate(${x} 101)`}>
+    <g class:list={{ rear: x === 87 }} transform={`translate(${x} 101)`}>
       <circle r="30" />
       <circle r={compact ? 14 : 21} />
       {!compact && (
@@ -74,11 +78,26 @@ const { class: className, compact = false, driving = false } = Astro.props;
       )}
     </g>
   ))}
+  {driving && (
+    <g class="smoke" stroke="none" pointer-events="none">
+      <defs>
+        <radialGradient id="tire-smoke">
+          <stop stop-color="var(--color-muted)" />
+          <stop offset="1" stop-color="var(--color-muted)" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      {[0, 1, 2, 3, 4, 5].map(i => (
+        <circle cx="80" cy={126 - i % 3 * 4} r={13 + i % 3 * 3} fill="url(#tire-smoke)" />
+      ))}
+    </g>
+  )}
 </svg>
 <style>
   :where(.gt86) { display: block; width: 100%; height: auto; color: var(--color-accent); }
   .driving { overflow: visible; }
-  .headlights { opacity: 0; }
+  :global([data-theme="light"]) .running-lights { display: none; }
+  .headlights, .smoke circle { opacity: 0; }
+  .smoke circle { transform-box: fill-box; transform-origin: center; }
 
   @media (prefers-reduced-motion: no-preference) {
     .driving, .driving .spokes {

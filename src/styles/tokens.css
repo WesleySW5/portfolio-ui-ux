@@ -20,6 +20,7 @@
   --color-muted: #a8a29e;
 
   /* Kleur: accent (blauw uit mijn vorige portfolio) */
+  --color-taillight: #ff5252;
   --color-headlight: #e6fbff;
   --color-accent: #42bfdd;
   --color-on-accent: #08090a;
@@ -81,6 +82,7 @@
   --row-number: 4rem;
   --row-info: 18rem;
   --card-min: 28rem;
+  --dial-width: clamp(4rem, 8vw, 7rem);
   --car-large: 24rem;
   --car-accent: 30rem;
   --hero-space: clamp(2rem, 5vw, 4rem);
@@ -95,6 +97,8 @@
   /* Beweging */
   --duration: 0.2s;
   --duration-flash: 0.36s;
+  --duration-rev: 0.1s;
+  --duration-return: 0.55s;
   --duration-drive: 0.9s;
 }
 

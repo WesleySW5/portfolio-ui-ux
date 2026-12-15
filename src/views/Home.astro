@@ -14,20 +14,22 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
     <div class="hero-title">
       <h1>Wesley<br /><span class="outline">Steijvers</span><br />Wolfs</h1>
       <div class="instrument" aria-hidden="true">
-        <svg class="dial" viewBox="0 0 420 184" fill="none" focusable="false">
-          <path d="M24 176 A188 188 0 0 1 396 176" stroke="currentColor" />
-          {Array.from({ length: 41 }, (_, tick) => (
-            <path
-              transform={`rotate(${tick * 4 - 80} 210 202)`}
-              d={tick % 5 === 0 ? 'M210 20 V42' : 'M210 20 V29'}
-              stroke="currentColor"
-              stroke-width={tick % 5 === 0 ? 4 : 2}
-              class:list={{ high: tick >= 35 }}
-            />
-          ))}
-          <path class="high" d="M367 111 A182 182 0 0 1 389 170" stroke="currentColor" stroke-width="7" />
-          <path class="needle" d="M205 163 L313 75 L217 163 Z" fill="currentColor" />
-        </svg>
+        <div class="dial-slot">
+          <svg class="dial" viewBox="0 0 420 184" fill="none" focusable="false">
+            <path d="M24 176 A188 188 0 0 1 396 176" stroke="currentColor" />
+            {Array.from({ length: 41 }, (_, tick) => (
+              <path
+                transform={`rotate(${tick * 4 - 80} 210 202)`}
+                d={tick % 5 === 0 ? 'M210 20 V42' : 'M210 20 V29'}
+                stroke="currentColor"
+                stroke-width={tick % 5 === 0 ? 4 : 2}
+                class:list={{ high: tick >= 35 }}
+              />
+            ))}
+            <path class="high" d="M367 111 A182 182 0 0 1 389 170" stroke="currentColor" stroke-width="7" />
+            <path class="needle" d="M205 162 L210 30 L215 162 Z" fill="currentColor" />
+          </svg>
+        </div>
         <div class="driveway"><Gt86 driving /></div>
       </div>
     </div>
@@ -57,6 +59,92 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
     <h2 class="label" id="h-contact"><span>{t.sectionContact}</span><span aria-hidden="true">{t.contactAside}</span></h2>
     <p class="cta"><a href={r.contact}>{t.sayHello[0]}<span class="serif">{t.sayHello[1]}</span>{t.sayHello[2]}</a></p>
   </section>
+<script>
+  const instrument = document.querySelector<HTMLElement>('.instrument')!;
+  const slot = instrument.querySelector('.dial-slot')!;
+  const rear = instrument.querySelector<SVGGElement>('.rear .spokes')!;
+  const smoke = instrument.querySelectorAll('.smoke circle');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let lastY = scrollY;
+  let lastTime = performance.now();
+  let idleTimer: number;
+
+  const dial = instrument.querySelector<SVGSVGElement>('.dial')!;
+
+  function positionDial() {
+    const rect = slot.getBoundingClientRect();
+    const mobile = rect.height === 0;
+    const start = mobile ? -rect.top / 100 : scrollY / (rect.top + scrollY);
+    const progress = Math.max(0, Math.min(1, start));
+    if (reduced.matches || progress === 0) {
+      dial.classList.remove('floating');
+      return;
+    }
+
+    // De vaste plek in de intro blijft staan terwijl de teller geleidelijk krimpt.
+    const blend = progress * progress * (3 - 2 * progress);
+    const viewport = document.documentElement;
+    const remaining = mobile ? 0 : 1 - blend;
+    dial.style.setProperty('--blend', String(mobile ? 1 : blend));
+    dial.style.setProperty('--visibility', String(mobile ? blend : 1));
+    dial.style.setProperty('--origin-top', (Math.max(0, rect.top) / viewport.clientHeight * 100) + '%');
+    dial.style.setProperty('--origin-right', ((1 - rect.right / viewport.clientWidth) * remaining * 100) + '%');
+    dial.style.setProperty('--origin-width', (rect.width / viewport.clientWidth * remaining * 100) + '%');
+    dial.classList.add('floating');
+  }
+
+  positionDial();
+  window.addEventListener('resize', positionDial);
+  window.addEventListener('pageshow', positionDial);
+
+  function idle() {
+    instrument.style.removeProperty('--rpm-angle');
+  }
+
+  window.addEventListener('scroll', () => {
+    positionDial();
+    const now = performance.now();
+    const distance = Math.abs(scrollY - lastY);
+    const elapsed = Math.max(8, Math.min(50, now - lastTime));
+    lastY = scrollY;
+    lastTime = now;
+    if (!distance || reduced.matches) return;
+
+    const speed = Math.min(1, distance / elapsed / 3);
+    instrument.style.setProperty('--rpm-angle', `${-62 + speed * 124}deg`);
+    clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(idle, 120);
+  }, { passive: true });
+
+  let firstDigit = -Infinity;
+  let effects: Animation[] = [];
+  window.addEventListener('keydown', (event) => {
+    if (event.repeat) return;
+    if (reduced.matches || event.ctrlKey || event.altKey || event.metaKey || event.isComposing ||
+        document.activeElement?.closest('input, textarea, select, [contenteditable]')) {
+      firstDigit = -Infinity;
+      return;
+    }
+    const now = performance.now();
+    const start = event.key === '6' && now - firstDigit < 1000;
+    firstDigit = event.key === '8' ? now : -Infinity;
+    if (!start || effects.some(effect => effect.playState === 'running')) return;
+
+    effects = [rear.animate({ rotate: ['0turn', '5turn'] }, { duration: 1100, easing: 'ease-in-out' })];
+    smoke.forEach((puff, index) => {
+      effects.push(puff.animate([
+        { transform: 'translate(0, 0) scale(.3)', opacity: 0 },
+        { opacity: .8, offset: .25 },
+        { transform: 'translate(-240%, -130%) scale(2)', opacity: 0 },
+      ], { duration: 850, delay: index * 100, easing: 'ease-out' }));
+    });
+  });
+  reduced.addEventListener('change', () => {
+    positionDial();
+    idle();
+    effects.forEach(effect => effect.cancel());
+  });
+</script>
 </Base>
 <style>
   .hero { padding: var(--hero-space) 0 0; }
@@ -74,11 +162,32 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
     50% { opacity: 0.35; }
   }
   .dial { display: none; color: var(--color-border-strong); }
+  .needle {
+    transform-origin: 50% 88%;
+    transform: rotate(var(--rpm-angle, -62deg));
+    transition: transform var(--duration-return) ease-out;
+  }
+  .instrument[style*="--rpm-angle"] .needle { transition-duration: var(--duration-rev); }
   .high, .needle { color: var(--color-accent); }
   @media (--wide) {
     .hero-title { grid-template-columns: minmax(0, 1fr) 42%; }
     .instrument { align-self: center; justify-self: end; }
-    .dial { display: block; width: 85%; margin-bottom: -5%; }
+    .dial-slot { width: 85%; aspect-ratio: 420 / 184; margin-bottom: -5%; }
+    .dial { display: block; width: 100%; }
+  }
+  .dial.floating {
+    position: fixed;
+    top: calc(var(--origin-top) + var(--space-s) * var(--blend));
+    right: calc(var(--origin-right) + var(--space-s) * var(--blend));
+    z-index: 5;
+    display: block;
+    width: calc(var(--origin-width) + var(--dial-width) * var(--blend));
+    padding: calc(var(--space-xs) * var(--blend));
+    border-radius: var(--radius-pill) var(--radius-pill) var(--radius-s) var(--radius-s);
+    background: color-mix(in srgb, var(--color-bg) calc(var(--blend) * 100%), transparent);
+    color: color-mix(in srgb, var(--color-muted) calc(var(--blend) * 100%), var(--color-border-strong));
+    opacity: var(--visibility);
+    pointer-events: none;
   }
   h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-driver); line-height: 0.85; letter-spacing: var(--tracking-tight); overflow-wrap: anywhere; }
   .outline { color: transparent; -webkit-text-stroke: var(--border) var(--color-muted); }

@@ -41,7 +41,7 @@ Structuur, volgorde en inhoud: zie `content.md`. Verzin geen inhoud die daar nie
 - Geen rij van drie kaarten met iconen, geen emoji als iconen.
 - Geen verzonnen cijfers, logo's, reviews of projecten.
 - Eén zachte blauwe spotlight op de achtergrond die de muis volgt (uit bij reduced motion en touch). Geen glow, glassmorphism of schaduw op kaarten en knoppen.
-- De GT86-lijntekening (`src/components/Gt86.astro`) is het enige beeldmerk: op de 404 en klein in de footer. Niet op elke pagina zetten.
+- De GT86-lijntekening (`src/components/Gt86.astro`) is het enige beeldmerk: op de home (inrijden en koplampen), op de 404 en klein in de footer. Niet op andere pagina's zetten. Animaties gaan uit bij `prefers-reduced-motion`.
 - Geen balk met voortgangsbalken voor vaardigheden ("Python 80 %").
 - Geen typemachine-effect in de intro.
 

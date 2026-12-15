@@ -80,8 +80,11 @@
   --card-min: 28rem;
   --car-large: 24rem;
   --car-small: 3.5rem;
+  --car-hero: 26rem;
+  --dip: 1.5deg;
 
   /* Beweging */
   --duration: 0.2s;
   --duration-drive: 0.9s;
+  --ease-brake: cubic-bezier(0.2, 0.7, 0.3, 1);
 }

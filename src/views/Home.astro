@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectRow from '../components/ProjectRow.astro';
+import Gt86 from '../components/Gt86.astro';
 import { projects, skills, links, type Lang } from '../data/projects';
 import { ui, routes } from '../i18n/ui';
 interface Props { lang: Lang }
@@ -10,10 +11,13 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
 <Base lang={lang} title="Wesley Steijvers Wolfs" description={t.about} current="home" alternate={o.home}>
   <div class="hero">
     <p class="kicker">{t.kicker}</p>
-    <h1>Wesley<br /><span class="outline">Steijvers</span><br />Wolfs</h1>
+    <div class="top">
+      <h1>Wesley<br /><span class="outline">Steijvers</span><br />Wolfs</h1>
+      <Gt86 class="hero-car" spokes beam />
+    </div>
     <div class="bottom">
       <p class="lead">{t.heroLead[0]}<span class="serif">{t.heroLead[1]}</span>{t.heroLead[2]}</p>
-      <div class="row"><a class="btn" href={r.projects}>{t.ctaProjects}</a><a class="btn btn--ghost" href={r.contact}>{t.ctaContact}</a></div>
+      <div class="row"><a class="btn btn--main" href={r.projects}>{t.ctaProjects}</a><a class="btn btn--ghost" href={r.contact}>{t.ctaContact}</a></div>
     </div>
   </div>
 
@@ -42,6 +46,27 @@ const t = ui[lang]; const r = routes[lang]; const o = routes[lang === 'nl' ? 'en
   .hero { padding: var(--space-xl) 0 0; }
   .kicker { color: var(--color-muted); font-size: var(--text-s); }
   h1 { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: 0.85; letter-spacing: var(--tracking-tight); margin-top: var(--space-m); overflow-wrap: anywhere; }
+  .top { display: grid; gap: var(--space-l); align-items: end; }
+  @media (--wide) { .top { grid-template-columns: 1fr minmax(0, var(--car-hero)); } }
+  .top :global(.hero-car) { max-width: var(--car-hero); }
+
+  /* GT86: rijdt één keer binnen, remt af met een kleine duik van de neus, en de wielen stoppen met draaien. */
+  .top :global(.hero-car) { animation: car-drive var(--duration-drive) var(--ease-brake) both; }
+  .top :global(.hero-car .wheel) { animation: car-wheel var(--duration-drive) var(--ease-brake) both; }
+  .top :global(.hero-car .body) { transform-box: view-box; transform-origin: 12% 94%; animation: car-dip var(--duration-drive) ease-out both; }
+  @keyframes car-drive { from { transform: translateX(-60vw); opacity: 0; } 15% { opacity: 1; } to { transform: none; } }
+  @keyframes car-wheel { from { transform: rotate(-2000deg); } to { transform: none; } }
+  @keyframes car-dip { 0%, 78% { transform: none; } 90% { transform: rotate(var(--dip)); } 100% { transform: none; } }
+
+  /* Koplampen: aan als je over de auto of de hoofdknop gaat, of de knop met het toetsenbord kiest. */
+  .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.beam) { opacity: 1; animation: car-flash var(--duration-drive) ease-out; }
+  .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.lamp) { stroke-width: 4; }
+  @keyframes car-flash { 0% { opacity: 0; } 15% { opacity: 1; } 30% { opacity: 0.2; } 45%, 100% { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .top :global(.hero-car), .top :global(.hero-car .wheel), .top :global(.hero-car .body) { animation: none; }
+    .hero:has(.btn--main:hover, .btn--main:focus-visible, .hero-car:hover) :global(.beam) { animation: none; }
+  }
   .outline { color: transparent; -webkit-text-stroke: var(--border) var(--color-muted); }
   .bottom { display: grid; gap: var(--space-l); margin-top: var(--space-l); align-items: end; }
   @media (--wide) { .bottom { grid-template-columns: 1fr auto; } }

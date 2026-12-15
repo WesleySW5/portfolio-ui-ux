@@ -88,7 +88,7 @@ Ik verkende 15 richtingen in 5 rondes. Elke richting was een werkende HTML-schet
 |---|---|
 | ![Oranje](docs/verslag/voor-kleur.jpg) | ![Blauw](docs/verslag/na-kleur.jpg) |
 
-**Een GT86 als persoonlijk detail.** Naast code zijn auto's mijn hobby. Daarom staat er een lijntekening van een Toyota GT86 in mijn blauw: groot op de 404-pagina, waar hij het beeld binnenrijdt, en klein in de footer. Bij "beperk beweging" staat hij stil, en voor schermlezers is hij verborgen omdat hij alleen decoratief is.
+**Een GT86 als persoonlijk detail.** Naast code zijn auto's mijn hobby. Daarom staat er een lijntekening van een Toyota GT86 in mijn blauw: groot op de 404-pagina, waar hij het beeld binnenrijdt, en klein in de footer. Op de homepage rijdt hij één keer binnen, remt af met een kleine duik van de neus, en de wielen stoppen met draaien. Ga je over de auto of de knop "Bekijk projecten", dan flitsen de koplampen aan. Dat werkt ook als je de knop met het toetsenbord kiest. Bij "beperk beweging" staat hij stil, en voor schermlezers is hij verborgen omdat hij alleen decoratief is.
 
 **Combineren in plaats van kiezen.** AI stelde drie losse richtingen voor (J, K, L). Ik koos twee ervan en liet ze samenvoegen tot M.
 
